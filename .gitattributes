@@ -1,0 +1,16 @@
+# Force LF line endings across Windows/Linux/Docker/CI
+* text=auto eol=lf
+
+# Keep Windows batch/PowerShell scripts CRLF if ever added
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Treat binary assets properly
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp4 binary
