@@ -2,6 +2,8 @@
 
 **Self-Healing API & Dependency Drift Agent with Cryptographic Human Approval Gates**
 
+![Watchtower MCP — Self-Healing Dependency Drift Agent](./docs/watcher-thumbnail.png)
+
 Built for **FRONTIER//26 (SHIP Track)** to turn silent upstream SDK deprecations and breaking version bumps into verified, minimal, human-approved Pull Requests.
 
 ---
@@ -75,6 +77,7 @@ watchtower-mcp/
 │       ├── components/         # ControlRoom, StatusBar, AuditPanel, PatchWorkbench, DiffViewer, AuditLogAndMcp
 │       └── lib/                # Typed API client & TypeScript schema mirror
 ├── docs/                       # Submission assets & demo notes
+│   └── watcher-thumbnail.png   # Project banner thumbnail
 ├── LICENSE                     # MIT License
 └── README.md
 ```
