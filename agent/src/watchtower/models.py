@@ -1,4 +1,4 @@
-"""Typed domain schemas for dependency drift detection and reporting."""
+"""Typed domain schemas for dependency drift detection and repo impact tracing."""
 
 from datetime import UTC, datetime
 from typing import Literal
@@ -14,6 +14,7 @@ DriftKind = Literal[
     "deprecated_package",
     "invalid_version",
 ]
+MatchKind = Literal["manifest", "import"]
 
 
 class DependencySpec(BaseModel):
@@ -60,3 +61,35 @@ class DriftReport(BaseModel):
     findings: list[DriftFinding]
     errors: list[str] = Field(default_factory=list)
     scanned_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class CodeLocation(BaseModel):
+    """Exact file path, line number, and snippet where a package is referenced."""
+
+    path: str
+    line_number: int = Field(ge=1)
+    line_content: str
+    match_kind: MatchKind
+    context: str
+
+
+class TracedImpact(BaseModel):
+    """A drift finding enriched with manifest declarations and code import hits."""
+
+    finding: DriftFinding
+    manifest_locations: list[CodeLocation] = Field(default_factory=list)
+    import_locations: list[CodeLocation] = Field(default_factory=list)
+    total_hits: int = 0
+
+
+class RepoAuditReport(BaseModel):
+    """End-to-end repository audit combining drift detection and impact tracing."""
+
+    repo: str
+    branch: str
+    files_scanned: int
+    dependencies_extracted: int
+    drift_report: DriftReport
+    impacts: list[TracedImpact]
+    errors: list[str] = Field(default_factory=list)
+    audited_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
