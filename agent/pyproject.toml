@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "24/7 Self-Healing API & Dependency Drift Agent with MCP and HMAC approval gates"
 requires-python = ">=3.11"
 dependencies = [
+    "google-genai>=3.12.0",
     "httpx>=0.28",
     "packaging>=24.0",
     "pydantic>=2.10",

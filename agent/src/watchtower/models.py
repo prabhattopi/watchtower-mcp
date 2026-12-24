@@ -1,4 +1,4 @@
-"""Typed domain schemas for dependency drift detection and repo impact tracing."""
+"""Typed domain schemas for drift detection, impact tracing, patches, and approvals."""
 
 from datetime import UTC, datetime
 from typing import Literal
@@ -15,6 +15,8 @@ DriftKind = Literal[
     "invalid_version",
 ]
 MatchKind = Literal["manifest", "import"]
+PatchRiskLevel = Literal["low", "medium", "high"]
+GeneratorSource = Literal["gemini", "deterministic"]
 
 
 class DependencySpec(BaseModel):
@@ -93,3 +95,59 @@ class RepoAuditReport(BaseModel):
     impacts: list[TracedImpact]
     errors: list[str] = Field(default_factory=list)
     audited_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class FileEdit(BaseModel):
+    """Proposed replacement for a single scanned repository file."""
+
+    path: str
+    original_content: str
+    updated_content: str
+    unified_diff: str
+    rationale: str
+
+
+class PatchProposal(BaseModel):
+    """Minimal, diffed fix awaiting cryptographic human approval."""
+
+    proposal_id: str
+    repo: str
+    branch: str
+    package: str
+    ecosystem: Ecosystem
+    drift_kind: DriftKind
+    target_version: str | None = None
+    replacement: str | None = None
+    title: str
+    summary: str
+    risk_level: PatchRiskLevel
+    generator_source: GeneratorSource
+    model_used: str | None = None
+    edits: list[FileEdit] = Field(default_factory=list)
+    combined_diff: str
+    patch_sha256: str
+    prompt_injection_flags: list[str] = Field(default_factory=list)
+    verification_steps: list[str] = Field(default_factory=list)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class ApprovalToken(BaseModel):
+    """Signed HMAC-SHA256 token authorizing PR creation for one exact patch digest."""
+
+    token: str
+    proposal_id: str
+    patch_sha256: str
+    repo: str
+    issued_at: int
+    expires_at: int
+
+
+class ApprovalVerification(BaseModel):
+    """Outcome of verifying a human approval token against a patch proposal."""
+
+    valid: bool
+    reason: str
+    proposal_id: str | None = None
+    patch_sha256: str | None = None
+    repo: str | None = None
+    expires_at: int | None = None
