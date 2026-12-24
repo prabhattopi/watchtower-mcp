@@ -67,7 +67,7 @@ export function AuditPanel({
   }
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
+   <section className="flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="text-sm font-semibold text-white">

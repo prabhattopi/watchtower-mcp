@@ -72,7 +72,7 @@ export function PatchWorkbench({
   }
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
+   <section className="flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
       <div>
         <h2 className="text-sm font-semibold text-white">
           2. Patch Workbench &amp; HMAC-SHA256 Approval Gate

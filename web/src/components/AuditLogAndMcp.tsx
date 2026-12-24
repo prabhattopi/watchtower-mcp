@@ -34,7 +34,7 @@ export function AuditLogAndMcp({ events, mcp }: AuditLogAndMcpProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {/* Audit Log */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
+    <section className="min-w-0 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-cyan-400" />
@@ -84,7 +84,7 @@ export function AuditLogAndMcp({ events, mcp }: AuditLogAndMcpProps) {
       </section>
 
       {/* MCP Tool Catalog */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
+      <section className="min-w-0 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Terminal className="h-4 w-4 text-emerald-400" />
