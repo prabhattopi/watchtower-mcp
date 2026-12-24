@@ -1,7 +1,7 @@
 """Typed domain schemas for drift detection, impact tracing, patches, and approvals."""
 
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -151,3 +151,45 @@ class ApprovalVerification(BaseModel):
     patch_sha256: str | None = None
     repo: str | None = None
     expires_at: int | None = None
+
+
+AuditAction = Literal[
+    "scan",
+    "audit",
+    "propose",
+    "approve",
+    "pr_created",
+    "pr_dry_run",
+    "pr_blocked",
+    "mcp_tool",
+]
+AuditStatus = Literal["ok", "warning", "blocked", "error"]
+
+
+class AuditEvent(BaseModel):
+    """Immutable audit record capturing drift scans, patches, approvals, and PR gates."""
+
+    event_id: str
+    action: AuditAction
+    repo: str
+    package: str | None = None
+    status: AuditStatus
+    summary: str
+    metadata: dict[str, Any] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class PullRequestResult(BaseModel):
+    """Outcome of an HMAC-verified Pull Request creation or dry-run preview."""
+
+    status: Literal["created", "dry_run"]
+    repo: str
+    base_branch: str
+    head_branch: str
+    title: str
+    body: str
+    files_changed: list[str]
+    patch_sha256: str
+    commit_sha: str | None = None
+    pr_number: int | None = None
+    pr_url: str | None = None

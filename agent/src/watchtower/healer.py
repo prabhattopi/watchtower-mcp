@@ -307,9 +307,15 @@ def _build_deterministic_edits(
                     new_lines.append(line)
             updated = "".join(new_lines)
         elif replacement == "google-genai" and path.endswith(".py"):
+            def _rewrite_genai_import(match: re.Match[str]) -> str:
+                indent, alias = match.group(1), match.group(2)
+                if alias == "genai":
+                    return f"{indent}from google import genai"
+                return f"{indent}from google import genai as {alias}"
+
             updated = re.sub(
                 r"^(\s*)import\s+google\.generativeai\s+as\s+(\w+)",
-                r"\1from google import genai as \2",
+                _rewrite_genai_import,
                 normalize_newlines(updated),
                 flags=re.MULTILINE,
             )
